@@ -6,7 +6,7 @@ _2019.02.09 : 2nd version_
 
 ## INDEX
 
-1. [Basic technical concepts of tape data encoding](page#markdown-header-basic-technical-concepts-of-tape-data-encoding)  
+1. [Basic technical concepts of tape data encoding](page#basic-technical-concepts-of-tape-data-encoding)  
      1.1. Bits encoding  
      1.2. Bytes encoding  
      1.3. Data blocks  
