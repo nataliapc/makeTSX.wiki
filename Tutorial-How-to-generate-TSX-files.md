@@ -15,13 +15,13 @@ _2019.02.09 : 2nd version_
      1.4. [The new #4B block](#14-the-new-4b-block)  
 2. [The makeTSX program](#2-the-maketsx-program)  
 3. [Steps to create a good conversion to TSX](#3-steps-to-create-a-good-conversion-to-tsx)  
-     3.1. Digitize the tape to WAV format  
-     3.2. Using the makeTSX program  
-     3.3. Error control  
-     3.4. Manual signal restoration  
-     3.5. Data verification  
-             3.5.1. Verification of tapes with MSX blocks  
-             3.5.2. Verification of tapes with Spectrum blocks  
+     3.1. [Digitize the tape to WAV format](#31-digitize-the-tape-to-wav-format)  
+     3.2. [Using the makeTSX program](#32-using-the-maketsx-program)  
+     3.3. [Error control](#33-error-control)  
+     3.4. [Manual signal restoration](#34-manual-signal-restoration)  
+     3.5. [Data verification](#35-data-verification)  
+             3.5.1. [Verification of tapes with MSX blocks](#351-verification-of-tapes-with-msx-blocks)  
+             3.5.2. [Verification of tapes with Spectrum blocks](#352-verification-of-tapes-with-spectrum-blocks)  
 
 ***
 ## 1. Basic technical concepts of tape data encoding  
