@@ -6,8 +6,8 @@
 
 ### Tutorials
 
-[Tutorial: How to Compile](Tutorial-How-to-compile-makeTSX.md)  
-[Tutorial: How to generate TSX files](Tutorial-How-to-generate-TSX-files.md)  
+[[Tutorial: How to Compile|Tutorial-How-to-compile-makeTSX]]  
+[[Tutorial: How to generate TSX files|Tutorial-How-to-generate-TSX-files]]  
 
 ***
 
