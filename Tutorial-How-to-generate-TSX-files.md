@@ -7,11 +7,11 @@ _2019.02.09 : 2nd version_
 ## INDEX
 
 1. [Basic technical concepts of tape data encoding](#1-basic-technical-concepts-of-tape-data-encoding)  
-     1.1. Bits encoding  
-     1.2. Bytes encoding  
-     1.3. Data blocks  
-             1.3.1. Header blocks  
-             1.3.2. Data blocks  
+     1.1. [Bits encoding](#11-bits-encoding)  
+     1.2. [Bytes encoding](#12-bytes-encoding)  
+     1.3. [Data blocks](#13-data-blocks)  
+             1.3.1. [Header blocks](131-header-blocks)  
+             1.3.2. [Data content blocks](132-data-content-blocks)  
      1.4. The new #4B block  
 2. The makeTSX program  
 3. Steps to create a good conversion to TSX  
@@ -34,7 +34,7 @@ _2019.02.09 : 2nd version_
 ***
 ### 1.3.1. Header blocks  
 ***
-### 1.3.2. Data blocks  
+### 1.3.2. Data content blocks  
 ***
 ### 1.4. The new #4B block  
 ***
