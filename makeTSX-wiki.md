@@ -1,10 +1,21 @@
 **makeTSX** is a tool that read a *WAV* file containing a *MSX* game and create a *TSX* file containing the data blocks found.
 
-### What is the TSX format
+***
+
+### Tutorials
+
+[Tutorial: How to Compile](compilation.md)
+[Tutorial: How to generate TSX files](tutorial_tsx.md)
+
+***
+
+### What's the TSX format
 
 *TSX* format is a superset of [*TZX 1.20*](https://www.worldofspectrum.org/TZXformat.html) definition. The main *TSX* purpose is preserve old *MSX* tapes with all original data. Even the 'protections', like the use of *ZX Spectrum* data blocks and custom loaders.
 
-The *TSX* format include a new block definition with ID **#4B**. This new block allow include data blocks following the [Kansas City Standard (KCS)](https://en.wikipedia.org/wiki/Kansas_City_standard) which is followed by the *MSX* standard among others.
+You can see a large *TSX* repository [here](https://tsx.eslamejor.com).
+
+The *TSX* format include a new block definition with ID **#4B**. This new block allow to include data blocks following the [Kansas City Standard (KCS)](https://en.wikipedia.org/wiki/Kansas_City_standard) which is followed by the *MSX* standard among others.
 
 Therefore **makeTSX** allows extracting these data blocks in *MSX* format and adding them to a file with *TZX* structure using **#4B** blocks.
 
