@@ -10,9 +10,9 @@ _2019.02.09 : 2nd version_
      1.1. [Bits encoding](#11-bits-encoding)  
      1.2. [Bytes encoding](#12-bytes-encoding)  
      1.3. [Data blocks](#13-data-blocks)  
-             1.3.1. [Header blocks](131-header-blocks)  
-             1.3.2. [Data content blocks](132-data-content-blocks)  
-     1.4. The new #4B block  
+             1.3.1. [Header blocks](#131-header-blocks)  
+             1.3.2. [Data content blocks](#132-data-content-blocks)  
+     1.4. [The new #4B block](#14-the-new--4b-block)  
 2. The makeTSX program  
 3. Steps to create a good conversion to TSX  
      3.1. Digitize the tape to WAV format  
