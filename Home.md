@@ -1,6 +1,6 @@
 **makeTSX** is a tool that read a *WAV* file containing a *MSX* game and create a *TSX* file containing the data blocks found.
 
-###What is the TSX format
+### What is the TSX format
 
 *TSX* format is a superset of [*TZX 1.20*](https://www.worldofspectrum.org/TZXformat.html) definition. The main *TSX* purpose is preserve old *MSX* tapes with all original data. Even the 'protections', like the use of *ZX Spectrum* data blocks and custom loaders.
 
