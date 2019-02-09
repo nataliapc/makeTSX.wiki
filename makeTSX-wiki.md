@@ -4,8 +4,8 @@
 
 ### Tutorials
 
-[Tutorial: How to Compile](compilation.md)
-[Tutorial: How to generate TSX files](tutorial_tsx.md)
+[Tutorial: How to Compile](compilation.md)  
+[Tutorial: How to generate TSX files](tutorial_tsx.md)  
 
 ***
 
