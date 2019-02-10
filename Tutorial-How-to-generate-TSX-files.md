@@ -83,7 +83,7 @@ Content of a header block:
 | Offset | Description | Values |
 | :---: | :--- | :--- |
 | - - - | Long pilot pulses | See table above for the no. of pulses |
-| 0x00&#8209;0x09 | 10 bytes ID telling us the type of data content block that will come next | **BINARY** (_0xD0_), **ASCII** (_0xEA_), **BASIC** (_0xD3_)
+| 0x00&#8209;0x09 | 10 bytes ID telling us the type of data content block that will come next | **BINARY**&nbsp;(_0xD0_), **ASCII**&nbsp;(_0xEA_), **BASIC**&nbsp;(_0xD3_)
 | 0x0A&#8209;0x0F | 6 bytes with the block name | The name that will appear in the "Found:" |
 
 ***
