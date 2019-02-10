@@ -182,7 +182,9 @@ In the blocks Spectrum ([#10](https://www.worldofspectrum.org/TZXformat.html#STD
 ***
 ### 3.4. Manual signal restoration  
 
-It's possible to edit the *WAV* watching the millisecond where the errors occurred (indicated at the conversion output using `-v`) and see if a restoration of damaged pulses is posible to rescue them. We will use the *Audacity* program mentioned above.
+It's possible to edit the *WAV* watching the millisecond where the errors occurred (indicated at the conversion output using `-v`) and see if a damaged pulses restoration is posible to rescue them. We will use the *Audacity* program mentioned above using this edit icon:
+
+[[images/audacity-edit.png]]
 
 At next image we can see a signal with a damaged wave and later corrected to a square shape so that's easily recognizable by **makeTSX**.
 
@@ -190,7 +192,21 @@ At next image we can see a signal with a damaged wave and later corrected to a s
 
 ***
 ### 3.5. Data verification  
+
+Once we obtain a *TSX* file without errors being detected, we have to pass to its validation, since having obtained the file does not mean 100% that it is reliable.
+
+The best option would be to have several *WAVs* of different tapes for each game to convert, but that can be quite complicated to achieve, so we use indirect verification methods.
+
 ***
 #### 3.5.1. Verification of tapes with MSX blocks  
+
+For games in which all data blocks are *MSX* **#4B**, the verification method to use is comparing them with the data of its corresponding *CAS* file (if previously preserved). To do this we will convert the *CAS* file to *TSX* using the [*cas2tsx.php*](https://github.com/nataliapc/MSX_devs/tree/master/TSXphpclass) script, and then open both files (our *TSX* and the converted *CAS*) with [*ZXBlockEditor*](http://www.zx-modules.de/zxblockeditor/zxblockeditorframe.html) and compare their block CRC one by one to detect differences.
+
+If everything matches, it will be a great indication that we have a correct conversion to 99%.
+
+If in any block the CRC do not match we will have to look at which byte/bytes are the differences, to do that we need to export both blocks with *ZXBlockEditor* (right mouse click -> *Export as...* -> *Binary file *.bin*) and use some program like [*vbindiff*](https://www.cjmweb.net/vbindiff/), that is a good choice of multiplatform command line binary comparer.
+
+[[images/tuto2_7.png]]
+
 ***
 #### 3.5.2. Verification of tapes with Spectrum blocks  
