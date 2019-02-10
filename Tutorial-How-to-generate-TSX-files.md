@@ -182,7 +182,7 @@ In the blocks Spectrum ([#10](https://www.worldofspectrum.org/TZXformat.html#STD
 ***
 ### 3.4. Manual signal restoration  
 
-It's possible to edit the *WAV* watching the millisecond where the errors occurred (indicated at the conversion output using `-v`) and see if a damaged pulses restoration is posible to rescue them. We will use the *Audacity* program mentioned above using this edit icon:
+It's possible to edit the *WAV* watching the millisecond where the errors occurred (indicated at the conversion output using `-v`) and see if a damaged pulses restoration is posible to rescue them. We will use the *Audacity* program mentioned above and using the *Edit* icon:
 
 [[images/audacity-edit.png]]
 
@@ -204,9 +204,19 @@ For games in which all data blocks are *MSX* **#4B**, the verification method to
 
 If everything matches, it will be a great indication that we have a correct conversion to 99%.
 
-If in any block the CRC do not match we will have to look at which byte/bytes are the differences, to do that we need to export both blocks with *ZXBlockEditor* (right mouse click -> *Export as...* -> *Binary file *.bin*) and use some program like [*vbindiff*](https://www.cjmweb.net/vbindiff/), that is a good choice of multiplatform command line binary comparer.
+If in any block the CRC do not match we will have to look at which byte/bytes are the differences, to do that we need to export both blocks with *ZXBlockEditor* (right mouse click -> *Export as...* -> *Binary file \*.bin*) and use some program like [*vbindiff*](https://www.cjmweb.net/vbindiff/), that is a good choice of multiplatform command line binary comparer.
+
+Suppose that the byte that differs is at `0x0217` offset of second block. Then we go to the **makeTSX** again and with the option `-v` we navigate de output and look for the millisecond where that byte is found in the *WAV*.
 
 [[images/tuto2_7.png]]
+
+We can see below that a strange pulse has been detected at bit no.7, so we will have to open the *WAV* with *Audacity* and zoom the second **14.4420**.
+
+[[images/tuto2_8.png]]
+
+Here we can see the original signal above and the manually corrected below where we have corrected bits no.7 and 8.
+
+The important thing to remember is that in case of any discrepancy between the *CAS* and the *TSX*,  the best is go to the original source, the WAV, and so be able/try to determine the correct value of those bits.
 
 ***
 #### 3.5.2. Verification of tapes with Spectrum blocks  
