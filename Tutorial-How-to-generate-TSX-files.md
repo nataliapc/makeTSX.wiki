@@ -182,7 +182,7 @@ In the blocks Spectrum ([#10](https://www.worldofspectrum.org/TZXformat.html#STD
 ***
 ### 3.4. Manual signal restoration  
 
-It is possible to edit the *WAV* watching the millisecond where the errors occurred (indicated in the conversion using `-v`) and see if a testoration of damaged pulses is posible to solve it. For this we will use the *Audacity* program mentioned above.
+It's possible to edit the *WAV* watching the millisecond where the errors occurred (indicated at the conversion output using `-v`) and see if a restoration of damaged pulses is posible to rescue them. We will use the *Audacity* program mentioned above.
 
 At next image we can see a signal with a damaged wave and later corrected to a square shape so that's easily recognizable by **makeTSX**.
 
