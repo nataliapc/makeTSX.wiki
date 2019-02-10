@@ -210,7 +210,7 @@ Suppose that the byte that differs is at `0x0217` offset of second block. Then w
 
 [[images/tuto2_7.png]]
 
-We can see below that a strange pulse has been detected at bit no.7, so we will have to open the *WAV* with *Audacity* and zoom the second **14.4420**.
+We can see below that a strange pulse has been detected at bit no.7, so we will have to open the *WAV* with *Audacity* and do zoom at second **14.4420**.
 
 [[images/tuto2_8.png]]
 
