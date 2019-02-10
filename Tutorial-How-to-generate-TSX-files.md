@@ -64,7 +64,7 @@ The bytes are grouped into data blocks separated by silences. These blocks consi
 
 In MSX there are two types of pilot pulses: long (for the header blocks) and short (for the data content blocks). Both are encoded as if they were a series of consecutive bits 1 (using bit1 frequency), but they differ in the number of pulses that contains.
 
-The following table has information about the [different pilot pulses](https://github.com/gseidler/The-MSX-Red-Book/blob/master/the_msx_red_book.md):
+The following table has information about the [different pilot pulses](https://github.com/gseidler/The-MSX-Red-Book/blob/master/the_msx_red_book.md#tapoon):
 
 | Bauds | Pilot pulses type | Pulse frequency | No. pulses | Length |
 | :---: | :---: | :---: | :---: | :---: |
