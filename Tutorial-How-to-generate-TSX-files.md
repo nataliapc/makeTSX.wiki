@@ -25,10 +25,33 @@ _2019.02.09 : 2nd version_
 
 ***
 ## 1. Basic technical concepts of tape data encoding  
+
+Most of the old 8-bit computers hare using _FSK_ ([_Frequency-shift keying_](https://en.wikipedia.org/wiki/Frequency-shift_keying)) to storing data on magnetic media. This method is based on changing the frequency of the signal to define two or more symbols to store. More specifically, in the case at hand, there would be two: zeros and ones.
+
+Each system used its own coding system: different frequencies, pulse repetitions, parity systems and control bits. Here we will see the ones used by the _MSX_ computers.
+
 ***
 ### 1.1. Bits encoding  
+
+To encode bits (zeros and ones), we use pulses. A pulse is a state of the signal (low or high), and two pulses create a cycle, after which the initial signal state is obtained again.
+
+[[images/tuto2_2.png]]
+
+As we can see in the following [image](https://yotambientuveunmsx.wordpress.com/2016/12/11/el-casete-en-msx-info-tecnica), to encode a bit 0 we use 2 pulses while for a bit 1 we use 4, being its duration the same due to their different frequency. This is true in the _MSX_ system, unlike the _Spectrum_ or _SVI-318/328_ encoding, in which a bit 0 and a bit 1 don't have the same length.
+
+[[images/tuto2_3.png]]
+
 ***
-### 1.2. Bytes encoding  
+### 1.2. Bytes encoding
+
+The _MSX_ standard uses _LSB_ ([_Least Significant Bit_](https://en.wikipedia.org/wiki/Bit_numbering#Least_significant_bit)) convention to encoding bytes, which consists in showing bits from the least significant bit to the most significant bit, unlike Spectrum that uses _MSB_ ([_Most Significant Bit_](https://en.wikipedia.org/wiki/Bit_numbering#Most_significant_bit))  that reverses the order of appearance.
+
+In addition to _LSB_, there is a series of control bits surrounding the bytes called start bits and stop bits. In this particular case a start bit to 0 and two stop bits to 1 are used. So, to encode a byte, we would have 11 bits in the following way:
+
+**0** _b0 b1 b2 b3 b4 b5 b6 b7_ **1 1**
+
+This type of coding comes within _KCS_ ([_Kansas City Standard_](https://en.wikipedia.org/wiki/Kansas_City_standard)) which is the one adopted by the _MSX_ system for tape recordings. There are several forms of _KCS_ coding incompatible with each other, for example those of the following systems: _MSX_, _ABC 80_, _Acorn BBC/Electron_, _MicroBee_, _Dragon/CoCo_, _SVI-3x8_, ...
+
 ***
 ### 1.3. Data blocks  
 ***
