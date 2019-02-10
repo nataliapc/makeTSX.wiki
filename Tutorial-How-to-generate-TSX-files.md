@@ -60,9 +60,9 @@ This type of coding comes within _KCS_ ([_Kansas City Standard_](https://en.wiki
 ***
 ### 1.3. Data blocks  
 ***
-### 1.3.1. Header blocks  
+#### 1.3.1. Header blocks  
 ***
-### 1.3.2. Data content blocks  
+#### 1.3.2. Data content blocks  
 ***
 ### 1.4. The new #4B block  
 ***
@@ -80,6 +80,6 @@ This type of coding comes within _KCS_ ([_Kansas City Standard_](https://en.wiki
 ***
 ### 3.5. Data verification  
 ***
-### 3.5.1. Verification of tapes with MSX blocks  
+#### 3.5.1. Verification of tapes with MSX blocks  
 ***
-### 3.5.2. Verification of tapes with Spectrum blocks  
+#### 3.5.2. Verification of tapes with Spectrum blocks  
