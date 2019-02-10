@@ -59,8 +59,33 @@ This type of coding comes within _KCS_ ([_Kansas City Standard_](https://en.wiki
 
 ***
 ### 1.3. Data blocks  
+
+The bytes are grouped into data blocks separated by silences. These blocks consist in series of pilot pulses that will indicate to the computer what baudrate is being used and and then the block bytes.
+
+In MSX there are two types of pilot pulses: long (for the header blocks) and short (for the data content blocks). Both are encoded as if they were a series of consecutive bits 1 (using bit1 frequency), but they differ in the number of pulses that contains.
+
+The following table has information about the [different pilot pulses](https://github.com/gseidler/The-MSX-Red-Book/blob/master/the_msx_red_book.md):
+
+| Bauds | Pilot pulses type | Pulse frequency | No. pulses | Length |
+| :---: | :---: | :---: | :---: | :---: |
+| 1200 | Long | 2400 | 30720 | ~6.1 sec |
+| 1200 | Short | 2400 | 7680 | ~1.5 sec. |
+| 2400 | Long | 4800 | 63488 | ~6.3 sec |
+| 2400 | Short | 4800 | 15872 | ~1.6 sec |
+
+On the other hand, there are 3 standard types of data blocks: BINARY, ASCII and BASIC. They are differentiated by an ID byte repeated 10 times in its header blocks and by the data structure of its data content blocks as we will see below.
+
 ***
 #### 1.3.1. Header blocks  
+
+Content of a header block:
+
+| Offset | Description | Values |
+| :---: | :--- | :--- |
+| - - - | Long pilot pulses | See table above for the no. of pulses |
+| 0x00&#8209;0x09 | 10 bytes ID telling us the type of data content block that will come next | **BINARY** (_0xD0_), **ASCII** (_0xEA_) , **BASIC** (_0xD3_)
+| 0x0A&#8209;0x0F | 6 bytes with the block name | The name that will appear in the "Found:" |
+
 ***
 #### 1.3.2. Data content blocks  
 ***
