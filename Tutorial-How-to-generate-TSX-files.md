@@ -135,14 +135,50 @@ Sometimes several of these can occur at the same time, making it more difficult 
 
 [[images/tuto2_5.png]]
 
+As you can see in the images, the data will be recoverable as long as the transition between pulses crosses the zero (horizontal line). Otherwise (as it appears at the red boxes) you would have to edit the waves by hand to fix them, which is a hard work and can be exasperating.
+
+In order to see this type of graphics we recommend using some audio editing program such as [*Audacity*](https://www.audacityteam.org/) (a free, open source, cross-platform audio software).
+
 ***
 ## 3. Steps to create a good conversion to TSX  
+
+Now we will go on to enumerate the steps and methods to get a correct and validated *TSX* as far as possible.
+
 ***
 ### 3.1. Digitize the tape to WAV format  
+
+The objective of this point is, from a tape, obtain a *WAV* file as correct as possible. This is: get defined square pulses and minimize the background noise.
+
+To get square pulses you have to disable any type of filter/preprocessing that the cassette player has, the sound driver of your *PC*, or the audio record program.
+
+In order to minimize the background noise, it is necessary to find a balance with the reproduction volume of the cassette. You must find the point where the signal is high enough so that the pulses are well defined and their transitions cross the center line of the zero, but low enough so that the signal does not saturate or increase the tape noise too much. This is mostly seen in the silences between data blocks.
+
+If by deterioration of the tape or action of a filter a sinusoidal signal is obtained, the data can still be readable if the wave correctly crosses the central line in each transition.
+
 ***
 ### 3.2. Using the makeTSX program  
+
+The basic use of the **makeTSX** program to convert a *WAV* to *TSX* is as follows:
+
+`makeTSX -wav Filename.wav -tsx Filename.tsx`
+
+There are other parameters that will be useful for controlling errors such as `-v` that will inform us for each bit and byte of everything that is found in the *WAV* file.
+
+For more information about all of them you can run **makeTSX** without parameters and you will get a complete help list.
+
 ***
 ### 3.3. Error control  
+
+When extracting *MSX* blocks, a predictive error control system is used. This means that when we encounter a series of pulses that can not be identified as zeros or ones, we use the control bits (start / stop bits) of current byte and following ones to try to determine the correct value of that bit.
+
+This feature is used by default but can be disabled with `-di`.
+
+Unfortunately, it is not always possible to determine the correct value of this faulty bit, so in this situation **makeTSX** will ask us for the action to be taken, choosing between adding a bit #0 or #1.
+
+In the blocks Spectrum ([#10](https://www.worldofspectrum.org/TZXformat.html#STDSPEED) and [#11](https://www.worldofspectrum.org/TZXformat.html#TURBOSPEED)) the control of errors is something more complex since the control bits do not exist, however usually they have a modulation of much more precise frequency. Reason why the check method the times of a complete cycle (2 pulses) to determine if we are facing a bit #0 or #1. You can also use as a check the last byte of the block that is the checksum of bytes block to know if the conversion was correct or not.
+
+**makeTSX** is prepared to read *Spectrum* blocks only if they are standard [#10](https://www.worldofspectrum.org/TZXformat.html#STDSPEED). For non-standard *Spectrum* blocks or with some type of error not recognized by the program, it's recommended to use [*MAKETZX*](http://ramsoft.bbk.org.omegahg.com/maketzx.html) to extract those specific blocks and add them to the final *TSX* using the [*ZXBlockEditor*](http://www.zx-modules.de/zxblockeditor/zxblockeditorframe.html) utility. The *MAKETZX* program is specialized in *Spectrum* blocks extraction, so it will do it much more reliably in case of signal problems.
+
 ***
 ### 3.4. Manual signal restoration  
 ***
