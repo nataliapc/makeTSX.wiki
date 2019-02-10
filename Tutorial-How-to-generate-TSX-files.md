@@ -49,7 +49,7 @@ The _MSX_ standard uses _LSB_ ([_Least Significant Bit_](https://en.wikipedia.or
 In addition to _LSB_, there is several control bits surrounding the bytes called start bits and stop bits. In this case a single start bit to 0 and two stop bits to 1 are used. So, to encode a byte, we would have 11 bits in the following way:
 
 | 1 Start bits  | Byte (8 bits in LSB order) | 2 Stop bits |
-| :--: | :--------: | :--: |
+| :---: | :--------: | :---: |
 | `0` |  `b0 b1 b2 b3 b4 b5 b6 b7` | `1 1` |
 
 Example for encoding a byte with value 40:  
