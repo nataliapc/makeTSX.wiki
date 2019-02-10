@@ -46,7 +46,7 @@ As we can see in the following [image](https://yotambientuveunmsx.wordpress.com/
 
 The _MSX_ standard uses _LSB_ ([_Least Significant Bit_](https://en.wikipedia.org/wiki/Bit_numbering#Least_significant_bit)) convention to encoding bytes, which consists in showing bits from the least significant bit to the most significant bit, unlike Spectrum that uses _MSB_ ([_Most Significant Bit_](https://en.wikipedia.org/wiki/Bit_numbering#Most_significant_bit))  that reverses the order of appearance.
 
-In addition to _LSB_, there is a series of control bits surrounding the bytes called start bits and stop bits. In this particular case a start bit to 0 and two stop bits to 1 are used. So, to encode a byte, we would have 11 bits in the following way:
+In addition to _LSB_, there is several control bits surrounding the bytes called start bits and stop bits. In this case a single start bit to 0 and two stop bits to 1 are used. So, to encode a byte, we would have 11 bits in the following way:
 
 **0** _b0 b1 b2 b3 b4 b5 b6 b7_ **1 1**
 
