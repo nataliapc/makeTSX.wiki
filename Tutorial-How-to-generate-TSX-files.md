@@ -48,7 +48,12 @@ The _MSX_ standard uses _LSB_ ([_Least Significant Bit_](https://en.wikipedia.or
 
 In addition to _LSB_, there is several control bits surrounding the bytes called start bits and stop bits. In this case a single start bit to 0 and two stop bits to 1 are used. So, to encode a byte, we would have 11 bits in the following way:
 
-**0** _b0 b1 b2 b3 b4 b5 b6 b7_ **1 1**
+| 1 Start bits  | Byte (8 bits in LSB order) | 2 Stop bits |
+| :--: | :--------: | :--: |
+| `0` |  `b0 b1 b2 b3 b4 b5 b6 b7` | `1 1` |
+
+Example for encoding a byte with value 40:  
+`0` `0 0 0 1 0 1 0 0` `1 1`
 
 This type of coding comes within _KCS_ ([_Kansas City Standard_](https://en.wikipedia.org/wiki/Kansas_City_standard)) which is the one adopted by the _MSX_ system for tape recordings. There are several forms of _KCS_ coding incompatible with each other, for example those of the following systems: _MSX_, _ABC 80_, _Acorn BBC/Electron_, _MicroBee_, _Dragon/CoCo_, _SVI-3x8_, ...
 
