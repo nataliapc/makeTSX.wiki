@@ -23,4 +23,4 @@ Therefore **makeTSX** allows extracting these data blocks in *MSX* format and ad
 
 As many games with protection use *ZX Spectrum* blocks (with ID [#10](https://www.worldofspectrum.org/TZXformat.html#STDSPEED) and [#11](https://www.worldofspectrum.org/TZXformat.html#TURBOSPEED)) to avoid being copied, it is very easy to add these blocks in a reliable way and thus preserve such protection as designed.
 
-![Block ID #4B definition](images/ID4B_KansasCityStandard.png)
+![Block ID #4B definition](/images/ID4B_KansasCityStandard.png)
