@@ -62,7 +62,7 @@ This type of coding comes within _KCS_ ([_Kansas City Standard_](https://en.wiki
 
 The bytes are grouped into data blocks separated by silences. These blocks consist in series of pilot pulses that will indicate to the computer what baudrate is being used and and then the block bytes.
 
-In MSX there are two types of pilot pulses: long (for the header blocks) and short (for the data content blocks). Both are encoded as if they were a series of consecutive bits 1 (using bit1 frequency), but they differ in the number of pulses that contains.
+In *MSX* there are two types of pilot pulses: long (for the header blocks) and short (for the data content blocks). Both are encoded as if they were a series of consecutive bits 1 (using bit1 frequency), but they differ in the number of pulses that contains.
 
 The following table has information about the [different pilot pulses](https://github.com/gseidler/The-MSX-Red-Book/blob/master/the_msx_red_book.md#tapoon):
 
@@ -73,7 +73,7 @@ The following table has information about the [different pilot pulses](https://g
 | 2400 | Long | 4800 | 63488 | ~6.3 sec |
 | 2400 | Short | 4800 | 15872 | ~1.6 sec |
 
-On the other hand, there are 3 standard types of data blocks: BINARY, ASCII and BASIC. They are differentiated by an ID byte repeated 10 times in its header blocks and by the data structure of its data content blocks as we will see below.
+On the other hand, there are 3 standard types of data blocks: **BINARY**, **ASCII** and **BASIC**. They are differentiated by an ID byte repeated 10 times in its header blocks and by the data structure of its data content blocks as we will see below.
 
 ***
 #### 1.3.1. Header blocks  
@@ -83,13 +83,39 @@ Content of a header block:
 | Offset | Description | Values |
 | :---: | :--- | :--- |
 | - - - | Long pilot pulses | See table above for the no. of pulses |
-| 0x00&#8209;0x09 | 10 bytes ID telling us the type of data content block that will come next | **BINARY**&nbsp;(_0xD0_), **ASCII**&nbsp;(_0xEA_), **BASIC**&nbsp;(_0xD3_)
+| 0x00&#8209;0x09 | 10 bytes ID telling us the type of data content block that will come next | **BINARY**&nbsp;(*0xD0*), **ASCII**&nbsp;(*0xEA*), **BASIC**&nbsp;(*0xD3*)
 | 0x0A&#8209;0x0F | 6 bytes with the block name | The name that will appear in the "Found:" |
 
 ***
 #### 1.3.2. Data content blocks  
+
+All data content blocks start with a short pilot pulses followed by the data itself.
+
+The **BINARY** type have 6 bytes at the beginning indicating the start (2), end (2) and execution (2) addresses of the block in RAM. Following is the byte data.
+
+The **ASCII** blocks contain a *BASIC* program in *ASCII* format that are divided in subblocks of 256 bytes length. Each subblock has its own short pulse pilots and are separated by silences. The last subblock is filled with `0x1A` until it reaches 256 bytes length.
+
+And the **BASIC** blocks contain a tokenized *BASIC* program followed by 7 bytes `0x00` indicating the end of the file.
+
 ***
 ### 1.4. The new #4B block  
+
+In *TSX* files a new block type is added to the [*TZX 1.20*](https://www.worldofspectrum.org/TZXformat.html) specification. Because of this the *TSX* files are also defined as *TZX 1.21* in its file header.
+
+This new block with ID **#4B** and created by [@Blackhole](http://www.zonadepruebas.com/viewtopic.php?f=4&t=5369&start=110), allows coding blocks of data that follow the [*KCS standard*](https://en.wikipedia.org/wiki/Kansas_City_standard), so data from all the systems that adopted it can be included.
+
+[[images/ID4B_KansasCityStandard.png]]
+
+For the specific case of the *MSX*, the configuration of block **#4B** would be this way for a header block at 1200 baud:
+
+|  Offset | Description | Values |
+| :---: | :--- | :--- |
+| 0x06 | Duration of Pilot pulse | 729 T-States |
+| 0x08 | No. Pilot pulses | 30720 pulses |
+| 0x0A | Duration of a ZERO pulse | 1458 T-States |
+| 0x0E | BIT Configuration | **0x24 (00100100b)**:<br>*0010* = 2 pulses for a ZERO<br>*0100* = 4 pulses for a ONE |
+| 0x0F | BYTE Configuration | **0x54 (01010100b)**:<br>*01* = 1 start bit<br>*0* = Start bits are ZERO<br>*10* = 2 stop bits<br>*1* = Stop bits are ONE<br>*0* = Reserved<br>*0* = LSB bits order |
+
 ***
 ## 2. The makeTSX program  
 ***
