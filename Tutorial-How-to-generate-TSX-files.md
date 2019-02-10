@@ -106,18 +106,35 @@ This new block with ID **#4B** and created by [@Blackhole](http://www.zonadeprue
 
 [[images/ID4B_KansasCityStandard.png]]
 
-For the specific case of the *MSX*, the configuration of block **#4B** would be this way for a header block at 1200 baud:
+For the specific case of the *MSX*, the configuration of a block **#4B** for a header block at 1200 baud would be this way:
 
 |  Offset | Description | Values |
 | :---: | :--- | :--- |
-| 0x06 | Duration of Pilot pulse | 729 T-States |
-| 0x08 | No. Pilot pulses | 30720 pulses |
-| 0x0A | Duration of a ZERO pulse | 1458 T-States |
+| 0x06 | Duration of Pilot pulse | **729 T-States** |
+| 0x08 | No. Pilot pulses | **30720 pulses** |
+| 0x0A | Duration of a ZERO pulse | **1458 T-States** |
+| 0x0C | Duration of a ONE pulse | 729 T-States |
 | 0x0E | BIT Configuration | **0x24 (00100100b)**:<br>*0010* = 2 pulses for a ZERO<br>*0100* = 4 pulses for a ONE |
 | 0x0F | BYTE Configuration | **0x54 (01010100b)**:<br>*01* = 1 start bit<br>*0* = Start bits are ZERO<br>*10* = 2 stop bits<br>*1* = Stop bits are ONE<br>*0* = Reserved<br>*0* = LSB bits order |
 
 ***
 ## 2. The makeTSX program  
+
+Once the *TSX* format was defined with the new block **#4B**, we had to start creating *TSX* files, but despite having all the tools of the *TZX*, we needed a tool that was able to extract specific *MSX* **#4B** blocks from a *WAV* and generate the *TSX* with them. And so **makeTSX** was born.
+
+This program is very similar to [*WAV2CAS*](https://github.com/joyrex2001/castools) or [*MAKETZX*](http://ramsoft.bbk.org.omegahg.com/maketzx.html), since it allows to extract data from a *WAV* file, as long as the quality of the digitalization or the deterioration of the tape allows it.
+
+Processing an audio with squared and defined pulses is the best, but various problems can occur due to deterioration of the tape such as:
+
+* Rouded waves (sinusoidal)
+* Pulses center scrolled up or down.
+* Reduction of signal strength (amplitude) that interfere with the base noise.
+* etc...
+
+Sometimes several of these can occur at the same time, making it more difficult the tape rescue.
+
+[[images/tuto2_5.png]]
+
 ***
 ## 3. Steps to create a good conversion to TSX  
 ***
