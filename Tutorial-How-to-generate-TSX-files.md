@@ -113,7 +113,7 @@ For the specific case of the *MSX*, the configuration of a block **#4B** for a h
 | 0x06 | Duration of Pilot pulse | **729 T-States** |
 | 0x08 | No. Pilot pulses | **30720 pulses** |
 | 0x0A | Duration of a ZERO pulse | **1458 T-States** |
-| 0x0C | Duration of a ONE pulse | 729 T-States |
+| 0x0C | Duration of a ONE pulse | **729 T-States** |
 | 0x0E | BIT Configuration | **0x24 (00100100b)**:<br>*0010* = 2 pulses for a ZERO<br>*0100* = 4 pulses for a ONE |
 | 0x0F | BYTE Configuration | **0x54 (01010100b)**:<br>*01* = 1 start bit<br>*0* = Start bits are ZERO<br>*10* = 2 stop bits<br>*1* = Stop bits are ONE<br>*0* = Reserved<br>*0* = LSB bits order |
 
