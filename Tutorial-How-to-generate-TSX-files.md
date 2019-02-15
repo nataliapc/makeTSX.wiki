@@ -200,7 +200,7 @@ The best option would be to have several *WAVs* of different tapes for each game
 ***
 #### 3.5.1. Verification of tapes with MSX blocks  
 
-For games in which all data blocks are *MSX* **#4B**, the verification method to use is comparing them with the data of its corresponding *CAS* file (if previously preserved). To do this we will convert the *CAS* file to *TSX* using the [*cas2tsx.php*](https://github.com/nataliapc/MSX_devs/tree/master/TSXphpclass) script, and then open both files (our *TSX* and the converted *CAS*) with [*ZXBlockEditor*](http://www.zx-modules.de/zxblockeditor/zxblockeditorframe.html) and compare their block CRC one by one to detect differences.
+For games in which all data blocks are *MSX* without protections, the verification method to use is comparing them with the data of its corresponding *CAS* file (if previously preserved). To do this we will convert the *CAS* file to *TSX* using the [*cas2tsx.php*](https://github.com/nataliapc/MSX_devs/tree/master/TSXphpclass) script, and then open both files (our *TSX* and the converted *CAS*) with [*ZXBlockEditor*](http://www.zx-modules.de/zxblockeditor/zxblockeditorframe.html) and compare their block CRC one by one to detect differences.
 
 If everything matches, it will be a great indication that we have a correct conversion to 99%.
 
@@ -220,3 +220,13 @@ The important thing to remember is that in case of any discrepancy between the *
 
 ***
 #### 3.5.2. Verification of tapes with Spectrum blocks  
+
+Everything indicated in previous section is valid for the *MSX* blocks of these tapes, except that in at least one of the **#4B** blocks there will be a group of bytes that will be different from the *CAS*. This is due to the *Spectrum* blocks load routine (patched in the *CAS* to read only *MSX* blocks). In this case, if the *TSX* load is checked correctly we could assume the *Spectrum* load routine as correct.
+
+In the *Spectrum* blocks (with ID [#10](https://www.worldofspectrum.org/TZXformat.html#STDSPEED) and [#11](https://www.worldofspectrum.org/TZXformat.html#TURBOSPEED)) you can easily check if the checksum is correct or not, even so, you can also compare their CRCs with their respective *CAS* blocks even if they have different formats, just export the blocks to files and take care if flag (first block byte) and checksum (last one) are present in both files before compare them.
+
+Be careful also with zeros at end of *CAS* block due a *CAS* format limitation: all blocks must have a byte length multiple of 8 so blocks are zero filled if needed. You need to remove them for CRCs comparation.
+
+The goal is therefore to obtain two blocks of same size, starting and finishing with the same bytes, only then we can compare their CRCs.
+
+It is important to always remember that if we doubt about the verification of *Spectrum* blocks we can always use **MAKETZX** as indicated in chapter **3.3** and add those problematic blocks by editing your *TSX*.
