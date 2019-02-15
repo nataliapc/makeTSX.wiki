@@ -221,7 +221,7 @@ The important thing to remember is that in case of any discrepancy between the *
 ***
 #### 3.5.2. Verification of tapes with Spectrum blocks  
 
-Everything indicated in previous section is valid for the *MSX* blocks of these tapes, except that in at least one of the **#4B** blocks there will be a group of bytes that will be different from the *CAS*. This is due to the *Spectrum* blocks load routine (patched in the *CAS* to read only *MSX* blocks). In this case, if the *TSX* load is checked correctly we could assume the *Spectrum* load routine as correct.
+Everything indicated in previous section is valid for the *MSX* blocks of these tapes, except that at least one of the **#4B** blocks there will be a group of bytes that will be different to their respective in *CAS* block. This is due to the *Spectrum* blocks load routine (patched in the *CAS* to read only *MSX* blocks). In this case, if the *TSX* load is checked correctly we could assume the *Spectrum* load routine as correct.
 
 In the *Spectrum* blocks (with ID [#10](https://www.worldofspectrum.org/TZXformat.html#STDSPEED) and [#11](https://www.worldofspectrum.org/TZXformat.html#TURBOSPEED)) you can easily check if the checksum is correct or not, even so, you can also compare their CRCs with their respective *CAS* blocks even if they have different formats, just export the blocks to files and take care if flag (first block byte) and checksum (last one) are present in both files before compare them.
 
