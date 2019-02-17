@@ -44,7 +44,7 @@ As we can see in the following [image](https://yotambientuveunmsx.wordpress.com/
 ***
 ### 1.2. Bytes encoding
 
-The _MSX_ standard uses _LSB_ ([_Least Significant Bit_](https://en.wikipedia.org/wiki/Bit_numbering#Least_significant_bit)) convention to encoding bytes, which consists in showing bits from the least significant bit to the most significant bit, unlike Spectrum that uses _MSB_ ([_Most Significant Bit_](https://en.wikipedia.org/wiki/Bit_numbering#Most_significant_bit))  that reverses the order of appearance.
+The _MSX_ standard uses _LSB_ ([_Least Significant Bit_](https://en.wikipedia.org/wiki/Bit_numbering#Least_significant_bit)) convention to encoding bytes, which consists in showing bits from the least significant bit to the most significant bit, unlike *Spectrum* that uses _MSB_ ([_Most Significant Bit_](https://en.wikipedia.org/wiki/Bit_numbering#Most_significant_bit))  that reverses the order of appearance.
 
 In addition to _LSB_, there is several control bits surrounding the bytes called start bits and stop bits. In this case a single start bit to 0 and two stop bits to 1 are used. So, to encode a byte, we would have 11 bits in the following way:
 
@@ -60,9 +60,9 @@ This type of coding comes within _KCS_ ([_Kansas City Standard_](https://en.wiki
 ***
 ### 1.3. Data blocks  
 
-The bytes are grouped into data blocks separated by silences. These blocks consist in series of pilot pulses that will indicate to the computer what baudrate is being used and and then the block bytes.
+The bytes are grouped into data blocks separated by silences. These blocks consist in series of pilot pulses that indicate to the computer the baudrate used, and then the block bytes.
 
-In *MSX* there are two types of pilot pulses: long (for the header blocks) and short (for the data content blocks). Both are encoded as if they were a series of consecutive bits 1 (using bit1 frequency), but they differ in the number of pulses that contains.
+In *MSX* there are two types of pilot pulses: long (for the header blocks) and short (for the data content blocks). Both are encoded like they were a series of consecutive bits 1 (using bit1 frequency), but they differ in the number of pulses that contains.
 
 The following table has information about the [different pilot pulses](https://github.com/gseidler/The-MSX-Red-Book/blob/master/the_msx_red_book.md#tapoon):
 
