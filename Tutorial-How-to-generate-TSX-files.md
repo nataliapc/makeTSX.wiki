@@ -100,7 +100,7 @@ And the **BASIC** blocks contain a tokenized *BASIC* program followed by 7 bytes
 ***
 ### 1.4. The new #4B block  
 
-In *TSX* files a new block type is added to the [*TZX 1.20*](https://www.worldofspectrum.org/TZXformat.html) specification. Because of this the *TSX* files are also defined as *TZX 1.21* in its file header.
+In *TSX* files a new block type is added to the [*TZX 1.20*](https://www.worldofspectrum.org/TZXformat.html) specification. Because of this the *TSX* files are also defined as *TZX 1.21* at file header.
 
 This new block with ID **#4B** and created by [@Blackhole](http://www.zonadepruebas.com/viewtopic.php?f=4&t=5369&start=110), allows coding blocks of data that follow the [*KCS standard*](https://en.wikipedia.org/wiki/Kansas_City_standard), so data from all the systems that adopted it can be included.
 
