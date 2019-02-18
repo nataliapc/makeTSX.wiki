@@ -58,7 +58,7 @@ Example for encoding a byte with value 40:
 This type of coding comes within _KCS_ ([_Kansas City Standard_](https://en.wikipedia.org/wiki/Kansas_City_standard)) which is the one adopted by the _MSX_ system for tape recordings. There are several forms of _KCS_ coding incompatible with each other, for example those of the following systems: _MSX_, _ABC 80_, _Acorn BBC/Electron_, _MicroBee_, _Dragon/CoCo_, _SVI-3x8_, ...
 
 [[images/bit_bytes_example.jpg]]
-Example of a bit/byte decodification from rounded pulses.
+MSX bit/byte decodification example from rounded pulses.
 
 ***
 ### 1.3. Data blocks  
