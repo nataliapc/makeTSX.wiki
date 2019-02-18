@@ -151,7 +151,7 @@ The objective of this point is, from a tape, obtain a *WAV* file as correct as p
 
 To create the *WAV* from tape you can use the above mentioned [*Audacity*](https://www.audacityteam.org/) program.
 
-To get square pulses you have to disable any type of filter/preprocessing that the cassette player has, the sound driver of your *PC*, or the audio record program.
+To get square pulses you need to disable any type of filter/preprocessing that the cassette player has, the sound driver of your *PC*, or the audio record program.
 
 In order to minimize the background noise, it is necessary to find a balance with the reproduction volume of the cassette. You must find the point where the signal is high enough so that the pulses are well defined and their transitions cross the center line of the zero, but low enough so that the signal does not saturate or increase the tape noise too much. This is mostly seen in the silences between data blocks.
 
