@@ -22,3 +22,9 @@ Dependencies: `mingw-w64`
 
 `$ make -f Makefile.win32`
 
+## MacOSX
+
+Dependencies: `clang++`
+
+`$ make -f Makefile.macosx`
+
