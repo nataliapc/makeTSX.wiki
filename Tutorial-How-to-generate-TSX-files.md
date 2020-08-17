@@ -103,7 +103,7 @@ And the **BASIC** blocks contain a tokenized *BASIC* program followed by 7 bytes
 ***
 ### 1.4. The new #4B block  
 
-In *TSX* files a new block type is added to the [*TZX 1.20*](https://www.worldofspectrum.org/TZXformat.html) specification. Because of this the *TSX* files are also defined as *TZX 1.21* at file header.
+In *TSX* files a new block type is added to the [*TZX 1.20*](https://web.archive.org/web/20200418140438/https://www.worldofspectrum.org/TZXformat.html) specification. Because of this the *TSX* files are also defined as *TZX 1.21* at file header.
 
 This new block with ID **#4B** and created by [@Blackhole](http://www.zonadepruebas.com/viewtopic.php?f=4&t=5369&start=110), allows coding blocks of data that follow the [*KCS standard*](https://en.wikipedia.org/wiki/Kansas_City_standard), so data from all the systems that adopted it can be included.
 
@@ -180,9 +180,9 @@ This feature is used by default but can be disabled with `-di`.
 
 Unfortunately, it is not always possible to determine the correct value of this faulty bit, so in this situation **makeTSX** will ask us for the action to be taken, choosing between adding a bit #0 or #1.
 
-In the blocks Spectrum ([#10](https://www.worldofspectrum.org/TZXformat.html#STDSPEED) and [#11](https://www.worldofspectrum.org/TZXformat.html#TURBOSPEED)) the control of errors is something more complex since the control bits do not exist, however usually they have a modulation of much more precise frequency. Reason why the check method the times of a complete cycle (2 pulses) to determine if we are facing a bit #0 or #1. You can also use as a check the last byte of the block that is the checksum of bytes block to know if the conversion was correct or not.
+In the blocks Spectrum ([#10](https://web.archive.org/web/20200418140438/https://www.worldofspectrum.org/TZXformat.html#STDSPEED) and [#11](https://web.archive.org/web/20200418140438/https://www.worldofspectrum.org/TZXformat.html#TURBOSPEED)) the control of errors is something more complex since the control bits do not exist, however usually they have a modulation of much more precise frequency. Reason why the check method the times of a complete cycle (2 pulses) to determine if we are facing a bit #0 or #1. You can also use as a check the last byte of the block that is the checksum of bytes block to know if the conversion was correct or not.
 
-**makeTSX** is prepared to read *Spectrum* blocks only if they are standard [#10](https://www.worldofspectrum.org/TZXformat.html#STDSPEED). For non-standard *Spectrum* blocks or with some type of error not recognized by the program, it's recommended to use [*MAKETZX*](http://ramsoft.bbk.org.omegahg.com/maketzx.html) to extract those specific blocks and add them to the final *TSX* using the [*ZXBlockEditor*](http://www.zx-modules.de/zxblockeditor/zxblockeditorframe.html) utility. The *MAKETZX* program is specialized in *Spectrum* blocks extraction, so it will do it much more reliably in case of signal problems.
+**makeTSX** is prepared to read *Spectrum* blocks only if they are standard [#10](https://web.archive.org/web/20200418140438/https://www.worldofspectrum.org/TZXformat.html#STDSPEED). For non-standard *Spectrum* blocks or with some type of error not recognized by the program, it's recommended to use [*MAKETZX*](http://ramsoft.bbk.org.omegahg.com/maketzx.html) to extract those specific blocks and add them to the final *TSX* using the [*ZXBlockEditor*](http://www.zx-modules.de/zxblockeditor/zxblockeditorframe.html) utility. The *MAKETZX* program is specialized in *Spectrum* blocks extraction, so it will do it much more reliably in case of signal problems.
 
 ***
 ### 3.4. Manual signal restoration  
@@ -228,7 +228,7 @@ The important thing to remember is that in case of any discrepancy between the *
 
 Everything indicated in previous section is valid for the *MSX* blocks of these tapes, except that at least one of the **#4B** blocks there will be a group of bytes that will be different to their respective in *CAS* block. This is due to the *Spectrum* blocks load routine (patched in the *CAS* to read only *MSX* blocks). In this case, if the *TSX* load is checked correctly we could assume the *Spectrum* load routine as correct.
 
-In the *Spectrum* blocks (with ID [#10](https://www.worldofspectrum.org/TZXformat.html#STDSPEED) and [#11](https://www.worldofspectrum.org/TZXformat.html#TURBOSPEED)) you can easily check if the checksum is correct or not, even so, you can also compare their CRCs with their respective *CAS* blocks even if they have different formats, just export the blocks to files and take care if flag (first block byte) and checksum (last one) are present in both files before compare them.
+In the *Spectrum* blocks (with ID [#10](https://web.archive.org/web/20200418140438/https://www.worldofspectrum.org/TZXformat.html#STDSPEED) and [#11](https://web.archive.org/web/20200418140438/https://www.worldofspectrum.org/TZXformat.html#TURBOSPEED)) you can easily check if the checksum is correct or not, even so, you can also compare their CRCs with their respective *CAS* blocks even if they have different formats, just export the blocks to files and take care if flag (first block byte) and checksum (last one) are present in both files before compare them.
 
 Be careful also with zeros at end of *CAS* block due a *CAS* format limitation: all blocks must have a byte length multiple of 8 so blocks are zero filled if needed. You need to remove them for CRCs comparation.
 
